@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screener</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .box {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; color: #1f3a5f; }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover { background: #1d4ed8; }
+        .score {
+            text-align: center;
+            font-size: 28px;
+            color: #2563eb;
+            margin-top: 25px;
+        }
+        .matched { color: #15803d; }
+        .missing { color: #b91c1c; }
+        li { margin-bottom: 8px; }
+        a { color: #2563eb; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Resume Screener</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            <p>Upload your resume (PDF):</p>
+            <input type="file" name="resume" accept=".pdf" required>
+
+            <p>Paste the job description:</p>
+            <textarea name="job" rows="8" required></textarea>
+
+            <button type="submit">Check Match</button>
+        </form>
+
+        {% if result %}
+        <div class="score">Match Score: {{ result.score }}%</div>
+
+        <h3 class="matched">Skills you already have (matching the job)</h3>
+        <p>{{ result.matched | join(", ") or "None" }}</p>
+
+        <h3 class="missing">Skills to learn (in the job, not in your resume)</h3>
+        {% if result.learn %}
+        <ul>
+            {% for item in result.learn %}
+            <li>{{ item.skill }} - <a href="{{ item.link }}" target="_blank">Learn on YouTube</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>None. Your resume covers all the skills we could find in this job.</p>
+        {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
